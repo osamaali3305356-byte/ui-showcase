@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma - Live Theme and Components Demo</title><link rel="stylesheet" href="theme.css"><script src="theme.js" defer></script>
+<style>
+main{max-width:1000px;margin:auto;padding:28px clamp(16px,4vw,40px) 80px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em}.sub{color:var(--muted-foreground)}
+.panel{display:grid;grid-template-columns:260px 1fr;gap:18px}@media(max-width:760px){.panel{grid-template-columns:1fr}}
+.ctrl{padding:20px;display:flex;flex-direction:column;gap:20px;align-self:start}
+label.t{font-size:13px;font-weight:600;color:var(--muted-foreground);display:block;margin-bottom:8px}
+.sw{display:flex;gap:8px}.sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);cursor:pointer;transition:transform .25s var(--ease),border-color .2s}
+.sw button:hover{transform:scale(1.08)}.sw button[aria-pressed=true]{border-color:var(--foreground);transform:scale(1.1)}
+input[type=range]{width:100%;accent-color:var(--primary);min-height:32px}
+.stage{padding:26px;display:grid;gap:22px}
+.tabs{display:inline-flex;background:var(--muted);padding:4px;border-radius:var(--radius);position:relative}
+.tabs button{position:relative;z-index:1;min-height:38px;padding:0 16px;border:0;background:none;font:600 14px var(--font);color:var(--muted-foreground);cursor:pointer;border-radius:calc(var(--radius) - 4px)}
+.tabs button[aria-selected=true]{color:var(--foreground)}.tabs .pill{position:absolute;top:4px;bottom:4px;background:var(--card);border-radius:calc(var(--radius) - 4px);box-shadow:var(--shadow);transition:left .4s var(--ease),width .4s var(--ease)}
+.tp{color:var(--muted-foreground);min-height:48px;animation:in .4s var(--ease)}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--border)}
+.line small{color:var(--muted-foreground);display:block}
+.switch{position:relative;width:52px;height:30px;border-radius:999px;border:0;background:var(--muted);cursor:pointer;transition:background .3s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);transition:transform .35s var(--ease)}
+.switch[aria-checked=true]{background:var(--primary)}.switch[aria-checked=true]::after{transform:translateX(22px)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--accent);color:var(--primary);font-size:12px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+dialog{border:1px solid var(--border);border-radius:calc(var(--radius) + 6px);padding:26px;background:var(--card);color:var(--foreground);max-width:min(420px,92vw);box-shadow:var(--shadow);animation:pop .3s var(--ease)}
+dialog::backdrop{background:#0008;backdrop-filter:blur(3px)}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}}
+dialog h2{margin-bottom:8px;font-size:20px}dialog p{color:var(--muted-foreground);margin-bottom:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--foreground);color:var(--background);padding:12px 20px;border-radius:var(--radius);opacity:0;transition:.4s var(--ease);pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body><main>
+<header><div><h1>Forma</h1><p class="sub">Change the theme and radius and watch every component update.</p></div>
+<div class="row"><a class="btn btn-outline" href="index.html">All demos</a><button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></header>
+<div class="panel"><div class="card ctrl"><div><label class="t">Accent</label><div class="sw" id="sw">
+<button data-a="" aria-pressed="true" aria-label="Blue" style="background:oklch(.52 .19 258)"></button><button data-a="emerald" aria-pressed="false" aria-label="Emerald" style="background:oklch(.5 .13 163)"></button><button data-a="amber" aria-pressed="false" aria-label="Amber" style="background:oklch(.55 .13 70)"></button></div></div>
+<div><label class="t" for="rad">Corner radius: <span id="rv">12</span>px</label><input id="rad" type="range" min="0" max="24" value="12"></div></div>
+<div class="card stage"><div><div class="tabs" id="tabs" role="tablist"><div class="pill"></div><button role="tab" aria-selected="true" data-t="Account settings sync across your devices.">Account</button><button role="tab" aria-selected="false" data-t="Choose which updates reach you, and how often.">Alerts</button><button role="tab" aria-selected="false" data-t="Manage plan, invoices and payment history.">Billing</button></div><p class="tp" id="tp">Account settings sync across your devices.</p></div>
+<div><div class="line"><div><b>Email digest</b><small>A weekly summary</small></div><button class="switch" role="switch" aria-checked="true" aria-label="Email digest"></button></div>
+<div class="line"><div><b>Push alerts</b><small>Instant, for important events</small></div><button class="switch" role="switch" aria-checked="false" aria-label="Push alerts"></button></div>
+<div class="line"><div><b>Plan</b><small>Current subscription</small></div><span class="badge">Pro</span></div></div>
+<div class="row"><button class="btn btn-primary" id="save">Save changes</button><button class="btn btn-outline" id="del">Delete account</button></div></div></div>
+<dialog id="dlg"><h2>Delete account?</h2><p>This is a demo, nothing is deleted. Press Escape or Cancel to close.</p><div class="row"><button class="btn btn-outline" id="no">Cancel</button><button class="btn btn-primary" id="yes">Confirm</button></div></dialog>
+<div class="toast" id="toast" role="status">Saved</div></main>
+<script>
+var r=document.documentElement,q=function(s){return document.querySelector(s)};
+document.querySelectorAll('#sw button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#sw button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');if(b.dataset.a)r.dataset.accent=b.dataset.a;else r.removeAttribute('data-accent')}});
+q('#rad').oninput=function(e){r.style.setProperty('--radius',e.target.value/16+'rem');q('#rv').textContent=e.target.value};
+var tabs=q('#tabs'),pl=tabs.querySelector('.pill');function mv(b){pl.style.left=b.offsetLeft+'px';pl.style.width=b.offsetWidth+'px'}
+tabs.querySelectorAll('button').forEach(function(b){b.onclick=function(){tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');mv(b);var p=q('#tp');p.textContent=b.dataset.t;p.style.animation='none';p.offsetHeight;p.style.animation=''}});
+mv(tabs.querySelector('[aria-selected=true]'));addEventListener('load',function(){mv(tabs.querySelector('[aria-selected=true]'))});
+document.querySelectorAll('.switch').forEach(function(s){s.onclick=function(){s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true')}});
+function toast(t){var e=q('#toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+q('#save').onclick=function(){toast('Saved')};q('#del').onclick=function(){q('#dlg').showModal()};q('#no').onclick=function(){q('#dlg').close()};q('#yes').onclick=function(){q('#dlg').close();toast('Demo only, nothing deleted')};
+</script></body></html>
