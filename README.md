@@ -3,9 +3,9 @@
 **Live demos (open these first):**
 - Aurora, animated landing page: https://osamaali3305356-byte.github.io/ui-showcase/aurora.html
 - Pulse, animated dashboard: https://osamaali3305356-byte.github.io/ui-showcase/pulse.html
+- Forma, live theme and components: https://osamaali3305356-byte.github.io/ui-showcase/forma.html
 - All demos: https://osamaali3305356-byte.github.io/ui-showcase/
 
-Small front-end demos focused on design, animation and smoothness. Plain HTML, CSS and JavaScript, no dependencies. Sample data only.
+Front-end design and animation demos. Plain HTML, CSS and JavaScript, no dependencies, sample data only. Light and dark themes, keyboard focus rings, reduced-motion support.
 
-- `aurora.html`: scroll reveals, 3D tilt cards, gradient text, counters
-- `pulse.html`: counters, drawn line chart, sliding tabs, progress bars
+Design references: token naming from shadcn/ui, theme presets in the style of tweakcn, and UI/UX checklists (contrast, focus states, no emoji icons, responsive widths) from ui-ux-pro-max-skill.
