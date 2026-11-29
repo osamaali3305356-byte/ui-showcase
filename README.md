@@ -1,11 +1,12 @@
 # UI Showcase
 
-**Live demos (open these first):**
-- Aurora, animated landing page: https://osamaali3305356-byte.github.io/ui-showcase/aurora.html
-- Pulse, animated dashboard: https://osamaali3305356-byte.github.io/ui-showcase/pulse.html
-- Forma, live theme and components: https://osamaali3305356-byte.github.io/ui-showcase/forma.html
-- All demos: https://osamaali3305356-byte.github.io/ui-showcase/
+Five interactive demos built with React, Tailwind CSS and Framer Motion. Open them directly:
 
-Front-end design and animation demos. Plain HTML, CSS and JavaScript, no dependencies, sample data only. Light and dark themes, keyboard focus rings, reduced-motion support.
+- **Home:** https://osamaali3305356-byte.github.io/ui-showcase/
+- **KINETIC FORM** (brutalist architecture studio): https://osamaali3305356-byte.github.io/ui-showcase/kinetic/
+- **AURA ONE** (headphone launch): https://osamaali3305356-byte.github.io/ui-showcase/aura/
+- **MONOLITH 26** (art and typography exhibition): https://osamaali3305356-byte.github.io/ui-showcase/monolith/
+- **LEDGER** (finance dashboard): https://osamaali3305356-byte.github.io/ui-showcase/ledger/
+- **FLOWSTATE** (kanban workspace): https://osamaali3305356-byte.github.io/ui-showcase/flowstate/
 
-Design references: token naming from shadcn/ui, theme presets in the style of tweakcn, and UI/UX checklists (contrast, focus states, no emoji icons, responsive widths) from ui-ux-pro-max-skill.
+Each demo works on phone and desktop, and its Contact button opens a page with two service offers to pick from.
